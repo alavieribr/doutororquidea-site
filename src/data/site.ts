@@ -2,7 +2,9 @@ export const SITE = {
   nome: 'Doutor Orquídea',
   autor: 'Arthur Lavieri',
   url: 'https://doutororquidea.com',
-  email: '',
+  // Código aleatório do FormSubmit (vem no e-mail de ativação). Vazio = formulário fora do ar.
+  // Nunca colocar o e-mail do Arthur aqui: o repositório e o HTML são públicos.
+  formsubmit: '',
   facebook: 'https://www.facebook.com/arthur.lavieri',
   descricao:
     'Arthur Lavieri, o Doutor Orquídea, ensina a recuperar orquídeas que parecem perdidas com cuidados caseiros: raiz podre, folhas moles, mofo, cochonilha e mais.',

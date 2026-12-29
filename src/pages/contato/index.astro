@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../data/site';
 ---
-<Base title="Contato" description="Fale com Arthur Lavieri, o Doutor Orquídea, pelo formulário, por e-mail ou pelo Facebook.">
+<Base title="Contato" description="Fale com Arthur Lavieri, o Doutor Orquídea, pelo Facebook.">
   <section class="page-head">
     <div class="wrap">
       <span class="crumb"><a href="/">Início</a> · Contato</span>
@@ -12,7 +12,8 @@ import { SITE } from '../../data/site';
   </section>
   <section class="sec" style="padding-top: 56px">
     <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px">
-      <form class="form" style="flex:2 1 420px" action={`https://formsubmit.co/${SITE.email}`} method="POST">
+      {SITE.formsubmit && (
+      <form class="form" style="flex:2 1 420px" action={`https://formsubmit.co/${SITE.formsubmit}`} method="POST">
         <input type="hidden" name="_subject" value="Mensagem pelo site Doutor Orquídea" />
         <input type="hidden" name="_next" value="https://doutororquidea.com/contato/obrigado/" />
         <input type="hidden" name="_template" value="table" />
@@ -22,15 +23,12 @@ import { SITE } from '../../data/site';
         <label>Mensagem<textarea name="mensagem" rows="6" required></textarea></label>
         <button class="btn btn-main" type="submit" style="align-self:flex-start">Enviar mensagem</button>
       </form>
+      )}
       <div class="stack" style="flex:1 1 280px;gap:18px">
         <div class="card">
           <span class="ct" style="color:var(--ameixa)">Facebook</span>
           <span>O jeito mais rápido de falar comigo e de mandar fotos da sua orquídea.</span>
           <a class="btn btn-fb" href={SITE.facebook} target="_blank" rel="noopener" style="align-self:flex-start">Arthur Lavieri no Facebook</a>
-        </div>
-        <div class="card">
-          <span class="ct" style="color:var(--magenta)">E-mail</span>
-          <a href={`mailto:${SITE.email}`} style="font-size:18px;font-weight:600">{SITE.email}</a>
         </div>
       </div>
     </div>

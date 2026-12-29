@@ -17,4 +17,4 @@ npm run build    # gera a pasta dist/
 
 ## Publicação
 GitHub (`doutororquidea-site`) → Vercel (plano Hobby) → domínio doutororquidea.com (DNS na Hostinger).
-Formulário de contato via FormSubmit, para : o primeiro envio dispara um e-mail de ativação que precisa ser confirmado nessa caixa.
+Formulário de contato via FormSubmit: fica fora do ar enquanto `formsubmit` estiver vazio em `src/data/site.ts`. Para ligar, use o código aleatório do e-mail de ativação do FormSubmit, nunca o endereço de e-mail.
