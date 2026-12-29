@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { SITE, CORES, FUNDOS, TAG_COR } from '../data/site';
+import { SITE, TAG_COR } from '../data/site';
 
 const guias = (await getCollection('guias')).sort((a, b) => a.data.n - b.data.n);
 const slugByN = Object.fromEntries(guias.map((g) => [g.data.n, g.id]));
@@ -42,10 +42,10 @@ const fatores = [
   { n: 5, t: 'Adubo', c: '#A3196B', bg: '#FDEBF4', x: 'Fraco e toda semana. Uma vez por mês, só água, para lavar o sal. Menos é mais.' },
 ];
 const mitos = [
-  { claim: 'Três cubos de gelo por semana matam a orquídea.', v: 'Mito', vc: '#B91C3C', why: 'Num estudo de universidades americanas, Phalaenopsis regadas com gelo ficaram tão saudáveis quanto as outras.', src: 'HortScience, 2017', c: '#A3196B' },
-  { claim: 'Canela em pó ajuda a cicatrizar os cortes.', v: 'Prática aprovada', vc: '#1F6B40', why: 'Recomendada pelo Kew e por sociedades de orquidófilos. Ainda falta estudo controlado.', src: 'Kew', c: '#5B2C8F' },
-  { claim: 'Casca de banana é adubo milagroso.', v: 'Mito', vc: '#B91C3C', why: 'Não há milagre. O lugar da casca de banana é a compostagem.', src: 'UC Master Gardeners', c: '#2E7D4F' },
-  { claim: 'Borrifar as folhas todo dia faz bem.', v: 'Mais risco que benefício', vc: '#B45309', why: 'Dentro de casa, folha molhada aumenta o risco de fungo e bactéria.', src: 'Gardening Australia', c: '#1D5F8C' },
+  { claim: 'Três cubos de gelo por semana matam a orquídea.', v: 'Mito', vc: '#B91C3C', why: 'Num estudo de universidades americanas, Phalaenopsis regadas com gelo ficaram tão saudáveis quanto as outras.', src: 'HortScience, 2017', c: 'var(--vinho)' },
+  { claim: 'Canela em pó ajuda a cicatrizar os cortes.', v: 'Prática aprovada', vc: '#1F6B40', why: 'Recomendada pelo Kew e por sociedades de orquidófilos. Ainda falta estudo controlado.', src: 'Kew', c: 'var(--vinho)' },
+  { claim: 'Casca de banana é adubo milagroso.', v: 'Mito', vc: '#B91C3C', why: 'Não há milagre. O lugar da casca de banana é a compostagem.', src: 'UC Master Gardeners', c: 'var(--vinho)' },
+  { claim: 'Borrifar as folhas todo dia faz bem.', v: 'Mais risco que benefício', vc: '#B45309', why: 'Dentro de casa, folha molhada aumenta o risco de fungo e bactéria.', src: 'Gardening Australia', c: 'var(--vinho)' },
 ];
 const pragas = [
   { k: 'Praga', c: '#A3196B', n: 'Cochonilha-farinhenta', s: 'tufos brancos como algodão nas axilas e sob as folhas.', a: 'isolo, limpo com cotonete e aplico sabão inseticida ou óleo de neem.' },
@@ -76,17 +76,13 @@ const historia = [
   { w: '1841', l: 'Edmond Albius', x: 'Aos 12 anos, um menino escravizado na Ilha da Reunião cria a polinização manual da baunilha, usada até hoje.' },
   { w: '1862', l: 'Darwin', x: 'Ao ver uma orquídea com esporão de 45 cm, Darwin prevê uma mariposa de língua igualmente longa. Ela só é descoberta depois da morte dele.' },
 ];
-const evBg = ['#FDEBF4', '#EEE6FA', '#FFF4D6', '#FFEBDD', '#E3F2E8', '#E4F0FA', '#FDEBF4'];
 const mundo = [
-  { p: 'Equador', c: '#B86E00', x: 'O campeão de orquídeas endêmicas: 1.707 espécies que só existem lá.' },
+  { p: 'Equador', c: '#B86E00', x: 'Um dos campeões em orquídeas endêmicas: mais de 2 mil espécies só existem lá, e a contagem continua subindo.' },
   { p: 'Brasil', c: '#2E7D4F', x: 'O 2º lugar no mundo, com 1.540 espécies endêmicas.' },
   { p: 'Madagascar', c: '#C2410C', x: 'Maior produtor de baunilha: cerca de 3 mil toneladas por ano. Lá vive também a orquídea de Darwin.' },
   { p: 'Singapura', c: '#5B2C8F', x: 'A Vanda Miss Joaquim, criada em 1893, é a flor nacional desde 1981.' },
   { p: 'Colômbia', c: '#A3196B', x: 'A Cattleya trianae é a flor nacional desde 1936.' },
   { p: 'China', c: '#B91C3C', x: 'Celebra o Cymbidium há milênios, na arte, na filosofia e no cultivo.' },
-];
-const petalas = [
-  ['48%', '#F4A7CB', 24, 0], ['64%', '#F2C14E', 18, 3], ['80%', '#B79AE8', 26, 6], ['92%', '#FFFFFF', 16, 9], ['30%', '#F4A7CB', 20, 11],
 ];
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.nome, url: SITE.url, inLanguage: 'pt-BR',
@@ -98,9 +94,6 @@ const jsonLd = JSON.stringify({
 
   <!-- ABERTURA -->
   <section class="hero" id="inicio">
-    {petalas.map(([left, cor, w, d]) => (
-      <svg aria-hidden="true" class="petal" width={w} height={Math.round(Number(w) * 0.62)} viewBox="0 0 22 14" style={`left:${left};animation-delay:${d}s`}><ellipse cx="11" cy="7" rx="10" ry="6" fill={cor} /></svg>
-    ))}
     <div class="wrap hero-in">
       <div class="hero-txt">
         <p class="pill">Arthur Lavieri, o Doutor Orquídea</p>
@@ -122,7 +115,7 @@ const jsonLd = JSON.stringify({
     </div>
     <div class="stats">
       <div class="wrap">
-        <div><b>+ de 31 mil</b><span>espécies de orquídeas no mundo</span></div>
+        <div><b>29.524</b><span>espécies de orquídeas aceitas no mundo</span></div>
         <div><b>2.515</b><span>espécies aceitas no Brasil</span></div>
         <div><b>1º culpado</b><span>de morte em casa: excesso de água</span></div>
         <div><b>4 a 12 semanas</b><span>para uma orquídea sem raiz brotar de novo</span></div>
@@ -143,23 +136,23 @@ const jsonLd = JSON.stringify({
     <div class="wrap" style="padding-bottom: 88px; display: flex; flex-direction: column; gap: 28px">
       <div class="grid g5" id="pcards">
         {guias.map((g, i) => (
-          <button class="pcard" type="button" data-n={g.data.n} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`pd-${g.data.n}`} style={`background:${FUNDOS[i % 6]};--c:${CORES[i % 6]}`}>
-            <span class="row"><span class="num" style={`background:${CORES[i % 6]}`}>{g.data.n}</span><span class="tag" style={`background:${TAG_COR[g.data.tag]}`}>{g.data.tag}</span></span>
+          <button class="pcard" type="button" data-n={g.data.n} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`pd-${g.data.n}`} >
+            <span class="row"><span class="num">Nº {g.data.n}</span><span class="tag" style={`color:${TAG_COR[g.data.tag]}`}>{g.data.tag}</span></span>
             <span class="t">{g.data.curto}</span>
             <span class="h">{g.data.hint}</span>
           </button>
         ))}
       </div>
       {guias.map((g, i) => (
-        <div class="pdetail" id={`pd-${g.data.n}`} hidden={i !== 0} style={`--c:${CORES[i % 6]}`}>
+        <div class="pdetail" id={`pd-${g.data.n}`} hidden={i !== 0}>
           <div class="l">
-            <span style={`font-family:var(--serif);font-style:italic;font-size:20px;font-weight:700;color:${CORES[i % 6]}`}>Nº {g.data.n}</span>
+            <span class="etq">Nº {g.data.n}</span>
             <h3 style="font-size:40px">{g.data.curto}</h3>
             <p style="font-size:17px;color:var(--texto)">{g.data.sinal}</p>
           </div>
           <div class="r">
-            <div class="box" style="background:#EAF5EE"><span class="k" style="color:#1F6B40">O que eu faço hoje</span><p style="font-size:18px">{g.data.hoje}</p></div>
-            <div class="box" style="background:#FFF4D6"><span class="k" style="color:#8A5A00">Quanto tempo leva</span><p style="font-size:18px">{g.data.prazo}</p></div>
+            <div class="box" style="background:var(--creme)"><span class="k">O que eu faço hoje</span><p style="font-size:18px">{g.data.hoje}</p></div>
+            <div class="box" style="background:var(--creme)"><span class="k">Quanto tempo leva</span><p style="font-size:18px">{g.data.prazo}</p></div>
             <a class="btn btn-main" href={`/pronto-socorro/${g.id}/`} style="align-self:flex-start">Ler o guia completo</a>
           </div>
         </div>
@@ -193,7 +186,7 @@ const jsonLd = JSON.stringify({
         <div class="result" id="step3" hidden>
           <div class="stack" style="gap: 6px; flex: 1 1 300px; min-width: 0">
             <span class="step-k" style="color: var(--magenta)">3 · Por onde começar</span>
-            <span id="r-t" style="font-family: var(--serif); font-size: 32px; font-weight: 700; line-height: 1.1"></span>
+            <span id="r-t" style="font-family: var(--serif); font-size: 32px; font-weight: 600; line-height: 1.1"></span>
             <span id="r-x" style="font-size: 17px; color: var(--texto)"></span>
           </div>
           <a class="btn btn-main" id="r-a" href="#">Abrir o guia</a>
@@ -205,8 +198,8 @@ const jsonLd = JSON.stringify({
   <!-- GALERIA -->
   <section class="gal" aria-label="Galeria de orquídeas">
     <div class="track">
-      {[...galeria, ...galeria].map(([img, alt], i) => (
-        <figure style={`border-color:${CORES[i % 6]}`}><img src={`/img/${img}.webp`} alt={i < galeria.length ? alt : ''} loading="lazy" width="240" height="240" /></figure>
+      {galeria.map(([img, alt]) => (
+        <figure><img src={`/img/${img}.webp`} alt={alt} loading="lazy" width="240" height="240" /></figure>
       ))}
     </div>
   </section>
@@ -215,14 +208,14 @@ const jsonLd = JSON.stringify({
   <section id="cuidados" class="sec">
     <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
       <div class="stack">
-        <p class="eyebrow" style="color: var(--verde)">Cuidados caseiros</p>
+        <p class="eyebrow" style="color: var(--magenta)">Cuidados caseiros</p>
         <h2 class="h2">Imite um galho de árvore e você acerta 80% das vezes</h2>
         <p class="lead">Na natureza, a maioria das orquídeas vive presa ao tronco, com a raiz no vento. Em casa, ela morre afogada. Cinco cuidados resolvem quase tudo.</p>
       </div>
       <div class="grid g4">
         {fatores.map((f) => (
-          <div class="card" style={`background:${f.bg}`}>
-            <span class="circle" style={`background:${f.c}`}>{f.n}</span>
+          <div class="card">
+            <span class="circle">Nº {f.n}</span>
             <span class="ct">{f.t}</span>
             <span style="font-size: 16px; color: #3E2A37">{f.x}</span>
           </div>
@@ -230,13 +223,13 @@ const jsonLd = JSON.stringify({
       </div>
       <div class="stack" style="gap: 18px">
         <h3 style="font-size: 38px; font-weight: 600">Mito ou verdade? <span style="color: var(--magenta)">Toque no cartão.</span></h3>
-        <div class="grid g3">
+        <div class="grid g4">
           {mitos.map((m) => (
             <button class="myth" type="button" aria-pressed="false" style={`--c:${m.c}`}>
               <span class="front" style="display:flex;flex-direction:column;gap:12px;height:100%">
-                <span style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ouro-claro)">Dizem por aí</span>
+                <span style="font-size:15px;font-weight:600;color:var(--ouro-claro)">Dizem por aí</span>
                 <span class="claim">{m.claim}</span>
-                <span style="margin-top:auto;font-size:14px;font-weight:700;color:var(--ouro-claro)">Ver o veredito</span>
+                <span style="margin-top:auto;font-size:14px;font-weight:600;color:var(--ouro-claro)">Ver o veredito</span>
               </span>
               <span class="back">
                 <span class="verdict" style={`color:${m.vc}`}>{m.v}</span>
@@ -251,24 +244,24 @@ const jsonLd = JSON.stringify({
   </section>
 
   <!-- DOENÇAS -->
-  <section id="doencas" class="sec" style="background: var(--verde-esc); color: #F3FAF5">
+  <section id="doencas" class="sec papel">
     <div class="wrap" style="display: flex; flex-direction: column; gap: 36px">
       <div class="stack">
-        <p class="eyebrow" style="color: var(--ouro-claro)">Doenças e pragas</p>
+        <p class="eyebrow" style="color: var(--magenta)">Doenças e pragas</p>
         <h2 class="h2">Reconheça pelo sinal, antes que se espalhe</h2>
-        <p class="lead" style="color: #D3E8DA">Toda planta nova fica de quarentena, e a tesoura passa no álcool 70% entre uma planta e outra. Prevenir é mais fácil que curar.</p>
+        <p class="lead">Toda planta nova fica de quarentena, e a tesoura passa no álcool 70% entre uma planta e outra. Prevenir é mais fácil que curar.</p>
       </div>
       <div class="grid g3">
         {pragas.map((d) => (
-          <div class="card" style={`background:#fff;color:var(--tinta);border-top:6px solid ${d.c}`}>
-            <span class="tag" style={`align-self:flex-start;background:${d.c}`}>{d.k}</span>
+          <div class="card">
+            <span class="tag" style={`align-self:flex-start;color:${d.c}`}>{d.k}</span>
             <span class="ct">{d.n}</span>
             <span style="font-size:16px;color:var(--texto)"><strong style="color:var(--tinta)">Sinal:</strong> {d.s}</span>
             <span style="font-size:16px;color:var(--texto)"><strong style="color:var(--tinta)">Eu faço:</strong> {d.a}</span>
           </div>
         ))}
       </div>
-      <p style="font-size: 15px; color: #C2DCCB; max-width: 900px">Produtos químicos (fungicidas, bactericidas, inseticidas): consulte um engenheiro agrônomo e siga sempre o rótulo. Aqui eu só ensino o que é caseiro e de baixa toxicidade.</p>
+      <p style="font-size: 15px; color: var(--texto); max-width: 900px">Produtos químicos (fungicidas, bactericidas, inseticidas): consulte um engenheiro agrônomo e siga sempre o rótulo. Aqui eu só ensino o que é caseiro e de baixa toxicidade.</p>
     </div>
   </section>
 
@@ -282,9 +275,9 @@ const jsonLd = JSON.stringify({
       </div>
       <div class="grid g3" style="gap: 22px">
         {tipos.map((t) => (
-          <div class="tipo" style={`--c:${t.c}`}>
+          <div class="tipo">
             <div class="im"><img src={`/img/${t.img}.webp`} alt={`Ilustração de ${t.n}`} loading="lazy" width="463" height="390" /></div>
-            <div class="tx"><span style={`font-family:var(--serif);font-size:30px;font-weight:700;color:${t.c}`}>{t.n}</span><span style="font-size:16px;color:var(--texto)">{t.x}</span></div>
+            <div class="tx"><span style="font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ameixa)">{t.n}</span><span style="font-size:16px;color:var(--texto)">{t.x}</span></div>
           </div>
         ))}
       </div>
@@ -292,28 +285,28 @@ const jsonLd = JSON.stringify({
   </section>
 
   <!-- BRASIL -->
-  <section id="brasil" class="sec" style="background: var(--verde); color: #fff">
+  <section id="brasil" class="sec papel">
     <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
       <div class="stack">
-        <p class="eyebrow" style="color: var(--ouro-claro)">Orquídeas no Brasil</p>
+        <p class="eyebrow" style="color: var(--magenta)">Orquídeas no Brasil</p>
         <h2 class="h2" style="max-width: 820px">Moramos num dos países mais ricos em orquídeas do planeta</h2>
       </div>
       <div class="grid g4">
-        {[['2.515', 'espécies aceitas', '#A3196B'], ['1.540', 'só existem aqui: 2º lugar no mundo', '#5B2C8F'], ['1.398', 'na Mata Atlântica, mais da metade do total', '#1F6B40'], ['202', 'gêneros nativos, 23 exclusivos do Brasil', '#B86E00']].map(([n, t, c]) => (
-          <div style="background:#fff;color:var(--tinta);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:6px"><span style={`font-family:var(--serif);font-size:58px;font-weight:700;color:${c};line-height:1`}>{n}</span><span style="font-size:16px">{t}</span></div>
+        {[['2.515', 'espécies aceitas'], ['1.540', 'só existem aqui: 2º lugar no mundo'], ['1.398', 'na Mata Atlântica, mais da metade do total'], ['202', 'gêneros nativos, 23 exclusivos do Brasil']].map(([n, t]) => (
+          <div class="card" style="gap:6px"><span style="font-family:var(--serif);font-size:58px;font-weight:600;color:var(--magenta);line-height:1;font-variant-numeric:tabular-nums">{n}</span><span style="font-size:16px">{t}</span></div>
         ))}
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 24px">
-        <div style="flex:1 1 360px;min-width:0;background:#FFF4D6;color:var(--tinta);border-radius:22px;padding:26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center">
-          <img src="/img/cattleya.webp" alt="Ilustração de Cattleya magenta" width="120" height="120" style="object-fit:contain;flex:0 0 auto" loading="lazy" />
-          <div class="stack" style="gap:8px;min-width:0;flex:1 1 200px"><span style="font-family:var(--serif);font-size:30px;font-weight:700">Cattleya labiata, a rainha</span><span style="font-size:16px;color:var(--texto)">Nasce do Ceará ao Rio de Janeiro. Coletada no Nordeste em 1818, floresceu na Inglaterra em 1823 e acendeu a febre das orquídeas. Muita gente a chama de flor nacional, mas não é oficial.</span></div>
+        <div style="flex:1 1 360px;min-width:0;background:#FDF7E7;color:var(--tinta);border:1px solid #EADCC4;border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+          <img src="/img/cattleya.webp" alt="Ilustração de Cattleya magenta" width="146" height="120" style="object-fit:contain;flex:0 0 auto" loading="lazy" />
+          <div class="stack" style="gap:8px;min-width:0;flex:1 1 200px"><span style="font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.15">Cattleya labiata, a rainha</span><span style="font-size:16px;color:var(--texto)">Nasce do Ceará ao Rio de Janeiro. Coletada no Nordeste em 1818, floresceu na Inglaterra em 1823 e acendeu a febre das orquídeas. Muita gente a chama de flor nacional, mas não é oficial.</span></div>
         </div>
-        <div style="flex:1 1 360px;min-width:0;background:#fff;color:var(--tinta);border-radius:22px;padding:30px" class="stack">
-          <span style="font-family:var(--serif);font-size:30px;font-weight:700">Xaxim, nunca mais</span>
+        <div class="card" style="flex:1 1 360px;min-width:0">
+          <span style="font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.15">Xaxim, nunca mais</span>
           <span style="font-size:16px;color:var(--texto)">A samambaiaçu leva 20 anos para crescer meio metro e está ameaçada. A Resolução Conama 278/2001 proibiu sua exploração. Uso fibra de coco, casca de pinus e nó de pinho.</span>
         </div>
-        <div style="flex:1 1 360px;min-width:0;background:var(--ouro);color:var(--ameixa);border-radius:22px;padding:30px" class="stack">
-          <span style="font-family:var(--serif);font-size:30px;font-weight:700">Orquídea se compra, não se arranca</span>
+        <div class="card" style="flex:1 1 360px;min-width:0">
+          <span style="font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.15">Orquídea se compra, não se arranca</span>
           <span style="font-size:16px">Compre sempre de orquidário legalizado. Tirar orquídea da mata empobrece a floresta e alimenta o comércio ilegal.</span>
         </div>
       </div>
@@ -321,24 +314,24 @@ const jsonLd = JSON.stringify({
   </section>
 
   <!-- CLIMA -->
-  <section id="clima" class="sec" style="background: #E9F3FB">
+  <section id="clima" class="sec">
     <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
       <div class="stack">
-        <p class="eyebrow" style="color: var(--azul)">O clima e as orquídeas</p>
+        <p class="eyebrow" style="color: var(--magenta)">O clima e as orquídeas</p>
         <h2 class="h2">Calor, frio, umidade: o que o tempo faz com elas</h2>
-        <p class="lead" style="color: #2F4656">A mesma orquídea se comporta diferente no litoral e no planalto. Em breve, um calendário de cuidados para cada região do Brasil.</p>
+        <p class="lead">A mesma orquídea se comporta diferente no litoral e no planalto. Em breve, um calendário de cuidados para cada região do Brasil.</p>
       </div>
       <div class="grid g4">
-        <div style="background:#FFE3D3;border-radius:20px;padding:22px" class="stack"><span style="font-family:var(--serif);font-size:28px;font-weight:700;color:#9A3412">Calor</span><span style="font-size:16px;color:#3E2A20">A Phalaenopsis gosta de 24 °C a 29 °C de dia. Acima de 32 °C a 35 °C, sofre.</span></div>
-        <div style="background:#E6E0FA;border-radius:20px;padding:22px" class="stack"><span style="font-family:var(--serif);font-size:28px;font-weight:700;color:#4C2A85">Noites frescas</span><span style="font-size:16px;color:#2E2440">Algumas semanas de noites entre 13 °C e 18 °C, no outono, fazem a haste floral nascer.</span></div>
-        <div style="background:#D8F0E2;border-radius:20px;padding:22px" class="stack"><span style="font-family:var(--serif);font-size:28px;font-weight:700;color:#1F6B40">Umidade</span><span style="font-size:16px;color:#22382B">O ideal fica entre 40% e 80%, sempre com o ar circulando.</span></div>
-        <div style="background:#FFF1C2;border-radius:20px;padding:22px" class="stack"><span style="font-family:var(--serif);font-size:28px;font-weight:700;color:#7A5200">Inverno seco</span><span style="font-size:16px;color:#3A2E10">Cattleya e Dendrobium de cana mole descansam: menos água e nada de adubo.</span></div>
+        <div class="card"><span style="font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ameixa)">Calor</span><span style="font-size:16px;color:var(--texto)">A Phalaenopsis gosta de 24 °C a 29 °C de dia. Acima de 32 °C a 35 °C, sofre.</span></div>
+        <div class="card"><span style="font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ameixa)">Noites frescas</span><span style="font-size:16px;color:var(--texto)">Algumas semanas de noites entre 13 °C e 18 °C, no outono, fazem a haste floral nascer.</span></div>
+        <div class="card"><span style="font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ameixa)">Umidade</span><span style="font-size:16px;color:var(--texto)">O ideal fica entre 40% e 80%, sempre com o ar circulando.</span></div>
+        <div class="card"><span style="font-family:var(--serif);font-size:28px;font-weight:600;color:var(--ameixa)">Inverno seco</span><span style="font-size:16px;color:var(--texto)">Cattleya e Dendrobium de cana mole descansam: menos água e nada de adubo.</span></div>
       </div>
     </div>
   </section>
 
   <!-- HISTÓRIA -->
-  <section id="historia" class="sec">
+  <section id="historia" class="sec papel">
     <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
       <div class="stack">
         <p class="eyebrow" style="color: var(--magenta)">A história das orquídeas</p>
@@ -346,22 +339,22 @@ const jsonLd = JSON.stringify({
       </div>
       <div class="tl" id="tl">
         {historia.map((e, i) => (
-          <button type="button" data-i={i} aria-pressed={i === historia.length - 1 ? 'true' : 'false'} style={`--c:${CORES[i % 6]}`}>
+          <button type="button" data-i={i} aria-pressed={i === historia.length - 1 ? 'true' : 'false'} style="--c:var(--magenta)">
             <span class="dot"></span><span class="w">{e.w}</span><span class="l">{e.l}</span>
           </button>
         ))}
       </div>
       {historia.map((e, i) => (
-        <div class="ev" data-ev={i} hidden={i !== historia.length - 1} style={`background:${evBg[i]}`}>
-          <span class="big" style={`color:${CORES[i % 6]}`}>{e.w}</span>
-          <div class="stack" style="flex:1 1 420px;min-width:0;gap:8px"><span style="font-family:var(--serif);font-size:34px;font-weight:700">{e.l}</span><span style="font-size:18px;color:#3E2A37">{e.x}</span></div>
+        <div class="ev" data-ev={i} hidden={i !== historia.length - 1}>
+          <span class="big" style="color:var(--magenta)">{e.w}</span>
+          <div class="stack" style="flex:1 1 420px;min-width:0;gap:8px"><span style="font-family:var(--serif);font-size:34px;font-weight:600">{e.l}</span><span style="font-size:18px;color:#3E2A37">{e.x}</span></div>
         </div>
       ))}
     </div>
   </section>
 
   <!-- MUNDO -->
-  <section id="mundo" class="sec" style="background: #FDEBF4">
+  <section id="mundo" class="sec">
     <div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
       <div class="stack">
         <p class="eyebrow" style="color: var(--magenta)">Pelo mundo</p>
@@ -369,8 +362,8 @@ const jsonLd = JSON.stringify({
       </div>
       <div class="grid g3">
         {mundo.map((w) => (
-          <div class="card" style={`background:#fff;border-bottom:6px solid ${w.c}`}>
-            <span class="ct" style={`color:${w.c}`}>{w.p}</span>
+          <div class="card">
+            <span class="ct" style="color:var(--ameixa)">{w.p}</span>
             <span style="font-size:16px;color:var(--texto)">{w.x}</span>
           </div>
         ))}
@@ -379,7 +372,7 @@ const jsonLd = JSON.stringify({
   </section>
 
   <!-- ARTHUR -->
-  <section id="arthur" class="sec" style="background: var(--magenta); color: #FFF8F2">
+  <section id="arthur" class="sec" style="background: var(--vinho); color: #FFF8F2">
     <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
       <div style="flex:1 1 420px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
         <img src="/img/jardim-phalaenopsis-magenta.webp" alt="Phalaenopsis magenta florida no tronco de uma árvore, no jardim do Arthur" loading="lazy" style="width:100%;height:430px;object-fit:cover;border-radius:200px 200px 20px 20px;display:block;border:5px solid var(--ouro)" />
@@ -393,7 +386,7 @@ const jsonLd = JSON.stringify({
         <p style="font-family:var(--serif);font-style:italic;font-size:26px;color:var(--ouro-claro)">Doutor Orquídea é apelido, não diploma.</p>
         <div style="display:flex;flex-wrap:wrap;gap:14px">
           <a class="btn btn-fb" href={SITE.facebook} target="_blank" rel="noopener">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z" /></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z" /></svg>
             Fale comigo no Facebook
           </a>
           <a class="btn btn-gold" href="/contato/">Mande uma mensagem</a>
@@ -432,7 +425,6 @@ const jsonLd = JSON.stringify({
       (diag[a.dataset.area!].conds as [string, number, string][]).forEach(([label, n, first]) => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'chip'; b.textContent = label;
-        b.style.setProperty('--cc', '#A3196B');
         b.setAttribute('aria-pressed', 'false');
         b.addEventListener('click', () => {
           conds.querySelectorAll('button').forEach((o) => o.setAttribute('aria-pressed', 'false'));

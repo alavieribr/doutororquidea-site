@@ -23,14 +23,14 @@ import { SITE } from '../../data/site';
         <button class="btn btn-main" type="submit" style="align-self:flex-start">Enviar mensagem</button>
       </form>
       <div class="stack" style="flex:1 1 280px;gap:18px">
-        <div class="card" style="background:#E4F0FA">
-          <span class="ct" style="color:#1877F2">Facebook</span>
+        <div class="card">
+          <span class="ct" style="color:var(--ameixa)">Facebook</span>
           <span>O jeito mais rápido de falar comigo e de mandar fotos da sua orquídea.</span>
           <a class="btn btn-fb" href={SITE.facebook} target="_blank" rel="noopener" style="align-self:flex-start">Arthur Lavieri no Facebook</a>
         </div>
-        <div class="card" style="background:#FDEBF4">
+        <div class="card">
           <span class="ct" style="color:var(--magenta)">E-mail</span>
-          <a href={`mailto:${SITE.email}`} style="font-size:18px;font-weight:700">{SITE.email}</a>
+          <a href={`mailto:${SITE.email}`} style="font-size:18px;font-weight:600">{SITE.email}</a>
         </div>
       </div>
     </div>

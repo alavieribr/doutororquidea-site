@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { CORES, TAG_COR, SITE } from '../../data/site';
+import { SITE } from '../../data/site';
 
 export async function getStaticPaths() {
   const guias = (await getCollection('guias')).sort((a, b) => a.data.n - b.data.n);
@@ -12,7 +12,6 @@ export async function getStaticPaths() {
 }
 const { guia, ant, prox } = Astro.props;
 const { Content } = await render(guia);
-const cor = CORES[(guia.data.n - 1) % 6];
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Article', headline: guia.data.title, description: guia.data.description,
   inLanguage: 'pt-BR', author: { '@type': 'Person', name: 'Arthur Lavieri', sameAs: [SITE.facebook] },
@@ -21,18 +20,18 @@ const jsonLd = JSON.stringify({
 ---
 <Base title={guia.data.title} description={guia.data.description}>
   <script slot="head" type="application/ld+json" set:html={jsonLd} />
-  <section class="page-head" style={`background:${cor}`}>
+  <section class="page-head">
     <div class="wrap">
       <span class="crumb"><a href="/">Início</a> · <a href="/pronto-socorro/">Pronto-socorro</a> · Nº {guia.data.n}</span>
-      <span class="tag" style={`background:${TAG_COR[guia.data.tag]};display:inline-block;margin-bottom:14px`}>{guia.data.tag}</span>
+      <span class="etq" style="margin-bottom:14px">Nº {guia.data.n} · {guia.data.tag}</span>
       <h1>{guia.data.title}</h1>
       <p>{guia.data.sinal}</p>
     </div>
   </section>
   <article class="prose">
     <div class="resumo">
-      <div class="box" style="background:#EAF5EE"><span class="k" style="color:#1F6B40">O que eu faço hoje</span><span>{guia.data.hoje}</span></div>
-      <div class="box" style="background:#FFF4D6"><span class="k" style="color:#8A5A00">Quanto tempo leva</span><span>{guia.data.prazo}</span></div>
+      <div class="box" style="background:#fff;border:1px solid #EADCC4"><span class="k">O que eu faço hoje</span><span>{guia.data.hoje}</span></div>
+      <div class="box" style="background:#fff;border:1px solid #EADCC4"><span class="k">Quanto tempo leva</span><span>{guia.data.prazo}</span></div>
     </div>
     <Content />
     <section class="fontes">
